@@ -26,12 +26,12 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- Save game ---------- */
 const KEY='inncharge-save-1',NR=18;
 const newRoom=i=>({open:i<3,tier:0,st:i===0?'ready':'dirty',bed:i===0?2:0,tow:i===0?1:0,junk:[],stains:[],g:null,shine:0});
-const newSave=()=>({day:1,t:8,cash:500,rep:1.5,name:'The Wonky Pillow',theme:0,rooms:Array.from({length:NR},(_,i)=>newRoom(i)),stock:{sheet:6,towel:6,snack:12},hamper:{sheet:0,towel:0},wash:[null],vend:[4,-1,-1,-1,-1],up:{},fac:{},staff:{},goal:0,st:{clean:0,in:0,wash:0,req:0,vend:0,thief:0,perfect:0,crook:0,ath:0,cel:0,hire:0},rev:[],set:{sens:1,vol:.7,mus:1},today:{room:0,tips:0,vend:0,food:0,other:0,spent:0,lost:0,guests:0},news:'open',poster:null,won:0});
+const newSave=()=>({day:1,t:8,cash:500,rep:1.5,name:'The Wonky Pillow',theme:0,rooms:Array.from({length:NR},(_,i)=>newRoom(i)),stock:{sheet:6,towel:6,snack:12},hamper:{sheet:0,towel:0},wash:[null],vend:[4,-1,-1,-1,-1],up:{},fac:{},staff:{},goal:0,st:{clean:0,in:0,wash:0,req:0,vend:0,thief:0,perfect:0,crook:0,ath:0,cel:0,hire:0},rev:[],set:{sens:1,vol:.7,mus:1},today:{room:0,tips:0,vend:0,food:0,other:0,spent:0,lost:0,guests:0},news:'open',poster:null,won:0,carry:null,piles:[]});
 let S=newSave();
 const okSave=s=>s&&typeof s==='object'&&typeof s.cash==='number'&&Array.isArray(s.rooms)&&s.rooms.length===NR;
 const load=x=>{try{const s=x||JSON.parse(localStorage.getItem(KEY));if(okSave(s)){const n=newSave();S={...n,...s,st:{...n.st,...s.st},today:{...n.today,...s.today},set:{...n.set,...s.set}};S.rooms.forEach(r=>{delete r.req;});return true;}}catch(e){}return false;};
-const packed=()=>JSON.parse(JSON.stringify(S));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const packed=()=>{S.carry={...C};return JSON.parse(JSON.stringify(S));};
+const save=()=>{try{S.carry={...C};localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const upl=k=>S.up[k]||0,cap=()=>8+4*upl('trolley'),shelfCap=()=>30+30*upl('shelf');
 
 /* ---------- Sound: everything is synthesised ---------- */
@@ -146,9 +146,9 @@ function buildGround(){const f=0,L=F[0],g=L.g,G=new Geo(),gl=new Geo(),[,A,W,A2]
   /* storage unit */
   for(const k in SHELF){const [x,z]=SHELF[k];for(const y of[.15,.8,1.45,2.1])G.box(x,y,z,.7,.05,1.5,'#8b97a6');for(const a of[-1,1])for(const b of[-1,1])G.box(x+a*.32,0,z+b*.72,.05,2.15,.05,'#5d6470');solid(f,x-.38,x+.4,z-.78,z+.78,2.2);
     const s=label(STOCK[k][0],1.1,.22,'#ffffff',A,.15);s.position.set(x-.4,2.28,z);s.rotation.y=-Math.PI/2;g.add(s);
-    item(f,x-.02,0,z,.86,2.3,1.6,()=>`${STOCK[k][0]}: ${S.stock[k]} left${S.stock[k]?room()?`. Take ${Math.min(4,S.stock[k],room())}`:'. Your hands are full':''}`,()=>take(k));}
+    item(f,x-.02,0,z,.86,2.3,1.6,()=>`${STOCK[k][0]}: ${S.stock[k]} left${S.stock[k]?room()?`. Take ${Math.min(4,S.stock[k],room())}`:'. Your hands are full':''}${clean()?'||Unload onto the shelves':''}`,()=>take(k));}
   L.boxes=new T.Group();g.add(L.boxes);G.box(8,0,-9,1.3,.85,.8,WOOD);G.box(8,.85,-9,1.4,.05,.9,tint(WOOD,.7));solid(f,7.3,8.7,-9.45,-8.55,.9);
-  item(f,8,0,-9,1.5,1.1,1,()=>clean()?'Put your fresh things back on the shelves':'Returns table',()=>putBack());
+  item(f,8,0,-9,1.5,1.1,1,()=>clean()?'Unload onto the shelves':'Returns table. Unload fresh things here',()=>unload());
   /* restaurant, gym, spa: dust sheets until you build them */
   const building=(x,z,k)=>{for(let i=0;i<3;i++){G.box(x-1.4+i*1.4,0,z+(i%2)*.9,.9,.5+i*.25,.9,'#cfd6de');}for(let i=0;i<4;i++){const a=x-2+i*1.3,b=z-1.6;G.box(a,0,b,.36,.04,.36,'#e2562b');G.cyl(a,.04,b,.14,.45,'#e2562b',.2);G.cyl(a,.2,b,.106,.1,'#fff',.82);}};
   if(S.fac.food){for(const [x,z] of[[-5.3,-9.8],[-5.3,-12.4],[-2.4,-11.6],[.5,-12.4],[3.2,-12.2]]){G.cyl(x,.72,z,.5,.04,WHT,1,20);G.cyl(x,0,z,.05,.72,INK);G.cyl(x,.76,z,.1,.1,A);G.sph(x,.92,z,.08,'#5fbf4a');for(let i=0;i<3;i++){const a=i*2.09;G.cyl(x+Math.cos(a)*.75,.42,z+Math.sin(a)*.75,.2,.06,A);G.cyl(x+Math.cos(a)*.75,0,z+Math.sin(a)*.75,.03,.42,INK);}solid(f,x-.45,x+.45,z-.45,z+.45,.8);}G.box(-1.6,0,-8.6,3,.9,.7,A);G.box(-1.6,.9,-8.6,3.1,.05,.8,WHT);for(let i=0;i<5;i++)G.cyl(-2.8+i*.6,.95,-8.6,.18,.07,['#dfae3b','#c7694a','#5fbf4a','#e8cf9f','#d5303e'][i],.8);solid(f,-3.1,-.1,-9,-8.2,1);}else building(-2,-11,'food');
@@ -165,7 +165,14 @@ function buildGround(){const f=0,L=F[0],g=L.g,G=new Geo(),gl=new Geo(),[,A,W,A2]
   /* alley and outside of the ground floor */
   G.box(0,3.38,-7,28.6,.12,14.6,'#dfe5ec');for(let i=0;i<3;i++){G.box(5.6+i*.95,0,-14.75,.8,1.1,.75,['#1f7a43','#22345f','#454b57'][i]);G.box(5.6+i*.95,1.1,-14.75,.84,.08,.8,INK);}solid(f,5.1,8,-15.2,-14.3,1.2);
   g.add(G.mesh());g.add(gl.mesh(matGlass,0));
-  drawStock();}
+  item(f,-.4,1,-7.86,1,1.5,.2,()=>S.poster?'Read the wanted poster':'Noticeboard. No wanted posters today',()=>S.poster&&openPoster());item(f,-1.95,1.08,-5.1,.5,.65,1.05,()=>'Read the wanted poster',()=>openPoster(),()=>!!S.poster&&!front());
+  G.box(-.4,1.05,-7.89,1.02,1.4,.05,WOOD);G.box(-.4,1.1,-7.87,.92,1.3,.03,'#c9a26b');
+  L.poster=new T.Group();g.add(L.poster);drawPoster();drawStock();}
+/* the wanted poster: a big one on the noticeboard and a small one standing on the desk */
+const posterPic=()=>portrait({...S.poster.look,top:'#8b97a6',k:'x'},'w'+JSON.stringify(S.poster.look));
+function drawPoster(){const q=F[0].poster;if(!q)return;[...q.children].forEach(kill);if(!S.poster||!renderer)return;const t=traits(S.poster.look).split(', ').filter(s=>!/^no /.test(s)),c=mkCanvas(360,500,x=>{x.fillStyle='#f3e6c4';x.fillRect(0,0,360,500);x.strokeStyle='#5a3626';x.lineWidth=8;x.strokeRect(10,10,340,480);x.fillStyle='#7c1f38';x.textAlign='center';x.font='400 62px "Bowlby One",sans-serif';x.fillText('WANTED',180,84,320);x.fillStyle='#dfe8f5';x.fillRect(45,102,270,246);x.fillStyle='#33240f';x.font='700 30px Outfit,sans-serif';t.forEach((s,i)=>x.fillText(s,180,390+i*34,320));}),tx=texOf(c),im=new Image();
+  im.onload=()=>{c.x.drawImage(im,45,102,270,246);tx.needsUpdate=true;};im.src=posterPic();
+  const big=new T.Mesh(new T.PlaneGeometry(.86,1.2),new T.MeshLambertMaterial({map:tx}));big.position.set(-.4,1.75,-7.845);q.add(big);const st=new T.Group();for(const s of[1,-1]){const p=new T.Mesh(new T.PlaneGeometry(.4,.55),new T.MeshLambertMaterial({map:tx}));p.position.z=s*.012;if(s<0)p.rotation.y=Math.PI;st.add(p);}const b=new Geo();b.box(0,-.31,0,.44,.05,.16,INK);b.box(0,-.29,0,.43,.58,.014,INK);st.add(b.mesh(matV,0));st.position.set(-1.95,1.42,-5.12);q.add(st);}
 function liftG(f,G,x,z,s){const g=F[f].g;G.box(x,0,z+.03,1.9,2.45,.12,'#aeb7c2');G.box(x-.42,.02,z+.1,.8,2.2,.04,'#dfe5ec');G.box(x+.42,.02,z+.1,.8,2.2,.04,'#dfe5ec');G.box(x,.02,z+.12,.02,2.2,.02,INK);G.box(x+1.15,1.1,z+.05,.14,.24,.05,INK);G.sph(x+1.15,1.25,z+.09,.03,'#5fdc86');const l=label(f?'Floor '+f:'Lift',.8,.24,INK,'#5fdc86',.16);l.position.set(x,2.62,z+.12);g.add(l);
   item(f,x,0,z+.1,2.5,2.4,.4,()=>'Take the lift',()=>useLift());}
 function vendG(i){if(S.vend[i]<0){const [x,z,f]=VENDP[i];if(f===0||S.rooms.some((r,q)=>r.open&&ROOM[q].f===f))item(f,x+(f?0:.2),0,z-(f?.2:0),1,1.8,1,()=>`Space for a vending machine. Buy one for £300`,()=>buyVend(i));return;}
@@ -233,7 +240,7 @@ function roomFx(r){const q=S.rooms[r.i],g=r.fx;if(!g)return;[...g.children].forE
   q.stains.forEach(s=>{const m=new T.Mesh(new T.PlaneGeometry(s.r*2.4,s.r*2.4),new T.MeshLambertMaterial({map:STAINM[s.c%3],transparent:true,opacity:.35+.65*s.hp,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.rotation.x=-Math.PI/2;m.position.set(r.X(s.u),.03,r.Z(s.v));m.renderOrder=2;g.add(m);s.id=m.id;});}
 function junkG(k){const g=new Geo();if(k===0){g.box(0,0,0,.4,.05,.4,'#e9e2d3');g.cyl(0,.05,0,.14,.01,'#c8402c');}else if(k===1){g.cyl(0,0,0,.05,.16,'#3f8fd6');g.rod(.14,.05,.1,.05,.16,'#d5303e',1.57,.4);}else if(k===2){g.rod(0,.04,0,.05,.26,'#1f7a43',1.57,.5);g.rod(.12,.04,.12,.02,.12,'#1f7a43',1.57,.5);}else if(k===3){g.sph(0,.05,0,.1,'#ffffff',.5);g.sph(.18,.05,.06,.09,'#17181c',.5);}else if(k===4){for(let i=0;i<9;i++)g.box(Math.cos(i*2.4)*.05*i,.01,Math.sin(i*2.4)*.05*i,.06,.01,.06,CONF[i%5],i);}else{g.sph(0,.07,0,.12,'#c8a064',.7);g.sph(.1,.06,.1,.07,'#ffd24a',.7);}return g;}
 
-function buildFloor(f){const L=F[f];if(L.g)kill(L.g);L.g=new T.Group();L.g.position.y=f*FH;L.g.visible=f===P.f;L.sol=[];L.items=[];L.doors=[];L.vend={};L.washers=[];L.grid=null;scene.add(L.g);f?buildUpper(f):buildGround();if(renderer)renderer.shadowMap.needsUpdate=true;}
+function buildFloor(f){const L=F[f];if(L.g)kill(L.g);L.g=new T.Group();L.g.position.y=f*FH;L.g.visible=f===P.f;L.sol=[];L.items=[];L.doors=[];L.vend={};L.washers=[];L.grid=null;scene.add(L.g);f?buildUpper(f):buildGround();drawPiles(f);if(renderer)renderer.shadowMap.needsUpdate=true;}
 const buildAll=()=>{for(let f=0;f<4;f++)buildFloor(f);buildShell();};
 /* outside of the upper floors, seen from the street */
 let shell,signM;
