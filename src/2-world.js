@@ -200,10 +200,10 @@ function buildUpper(f){const L=F[f],g=L.g,G=new Geo(),gl=new Geo(),[,A,W,A2]=THE
   G.box(-3.3,.5,-9.88,.9,1.1,.12,'#aeb7c2');G.box(-3.3,.75,-9.8,.66,.6,.05,'#5d6470');G.box(-3.3,1.25,-9.75,.4,.05,.06,GOLD);const cl=label('Laundry chute',1.2,.22,A,'#fff',.14);cl.position.set(-3.3,1.85,-9.9);g.add(cl);
   item(f,-3.3,.3,-9.85,1.1,1.6,.4,()=>dirty()?`Drop ${dirty()} dirty thing${dirty()>1?'s':''} down the chute`:'Laundry chute. Leads to the basket downstairs',()=>dirty()&&dumpDirty(1));
   if(f)vendG(f+1);
-  for(const r of rs){const q=S.rooms[r.i],x=r.X(1.4);r.door=door(f,'x',r.b,x,1.05,{col:q.open?A2:'#8b6a48',dir:-r.d,lock:()=>!q.open||(q.st==='occ'&&!(q.req&&(q.req.k==='loo'||q.req.k==='tv')))});
+  for(const r of rs){const q=S.rooms[r.i],x=r.X(1.4);r.door=door(f,'x',r.b,x,1.05,{col:q.open?A2:'#8b6a48',dir:-r.d,lock:()=>!q.open||(q.st==='occ'&&!r.inside&&!(q.req&&(q.req.k==='loo'||q.req.k==='tv')))});
     const zc=r.b-r.d*.12,ry=r.d>0?Math.PI:0;const n=label(r.n,.42,.22,'#0b1f4d','#fff',.15);n.position.set(x+.85,1.7,zc);n.rotation.y=ry;g.add(n);
     r.lamp=new T.Mesh(new T.BoxGeometry(.42,.07,.04),new T.MeshBasicMaterial());r.lamp.position.set(x+.85,1.52,zc);g.add(r.lamp);
-    item(f,x,0,r.b,1.05,2.2,.34,()=>doorLabel(r),()=>doorUse(r),()=>!q.open||q.st==='occ');
+    item(f,x,0,r.b,1.05,2.2,.34,()=>doorLabel(r),()=>doorUse(r),()=>!q.open||(q.st==='occ'&&!r.inside));
     if(!q.open){for(const [y,a] of[[.7,.2],[1.35,-.25]])G.add(BASE.box,x,y+.1,r.b-r.d*.12,1.3,.2,.04,WOOD,0,0,a);floorQ(g,r.x0,r.x0+5,Math.min(r.b,r.Z(6)),Math.max(r.b,r.Z(6)),'lino');}
     else furnish(r,G,gl);
     r.fx=new T.Group();g.add(r.fx);r.icon=null;roomFx(r);}

@@ -23,6 +23,8 @@ function collide(p,r){for(let k=0;k<2;k++)for(const b of F[p.f].sol){if(b.fn&&!b
 const stick={x:0,y:0};
 function move(dt){let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-stick.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+stick.x;if(keys.ArrowLeft)P.yaw+=dt*2.2;if(keys.ArrowRight)P.yaw-=dt*2.2;const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}const run=(keys.ShiftLeft||keys.ShiftRight||Math.hypot(stick.x,stick.y)>.95)&&f>0,sp=(run?5.6:3.4)*(1+.17*upl('boots')),S1=Math.sin(P.yaw),K=Math.cos(P.yaw),e=1-Math.exp(-dt*13);P.vx=lerp(P.vx||0,(-S1*f+K*s)*sp,e);P.vz=lerp(P.vz||0,(-K*f-S1*s)*sp,e);P.x+=P.vx*dt;P.z+=P.vz*dt;P.vy-=15*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0;P.gr=1;}else P.gr=0;if(keys.Space&&P.gr){P.vy=4.6;P.gr=0;}
   collide(P,.27);if(P.f){P.x=clamp(P.x,-9.7,9.7);P.z=clamp(P.z,-13.7,-.3);}else{P.x=clamp(P.x,-17,19);P.z=clamp(P.z,-19.3,11);}const v=Math.hypot(P.vx,P.vz);if(P.gr&&v>.4){P.bob+=dt*v*2.2;const st=P.bob/Math.PI|0;if(st!==P.step){P.step=st;sfx.step(P.z>0||P.z<-14);}}}
+/* a room never locks with you in it: you count as inside until you are fully back in the corridor */
+function trackRooms(){for(const r of ROOM){const v=(P.z-r.b)*r.d;r.inside=P.f===r.f&&P.x>r.x0&&P.x<r.x0+5&&v<6&&v>(r.inside?-.37:.2);}}
 function look(dx,dy){if(mini)return;P.yaw-=dx*.0022*S.set.sens;P.pitch=clamp(P.pitch-dy*.0022*S.set.sens,-1.5,1.5);}
 function camera(dt){shake=Math.max(0,shake-dt);const k=calm?0:shake*.05,bx=calm?0:Math.sin(P.bob)*.018,by=calm?0:Math.abs(Math.cos(P.bob))*.03;cam.position.set(P.x+Math.cos(P.yaw)*bx,P.f*FH+P.y+EYE+by,P.z-Math.sin(P.yaw)*bx);cam.rotation.set(P.pitch+rnd(-k,k),P.yaw+rnd(-k,k),0,'YXZ');cam.fov=74;cam.updateProjectionMatrix();cam.updateMatrixWorld();}
 const maxFloor=()=>{let m=1;for(let f=2;f<4;f++)if(S.rep>=floorRep[f]||ROOM.some(r=>r.f===f&&S.rooms[r.i].open))m=f;return m;};
@@ -52,7 +54,7 @@ let lastT=0,slow=0,ratio=1,dayT=0,upT=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;tick(dt);}
 function sim(dt){stepDay(dt);stepWash(dt);stepRooms(dt);stepCar(dt);for(const a of[...A]){if(!A.includes(a))continue;({guest:stepGuest,thief:stepThief,pap:stepPap,goose:stepGoose,staff:stepStaff})[a.kind](a,dt);}for(const a of A)drawAgent(a,dt);stepPillows(dt);}
 function tick(dt){if(!renderer||!shell)return;clock+=dt;
-  if(playing&&!modal){if(mini)stepMini(dt);else move(dt);camera(dt);sim(dt);floorHit=null;lookHit=mini?null:aim();const on=mini?false:mop(dt);if(!mini){if(TOOLS[tool][0]==='pillow'&&hold)throwPillow();}
+  if(playing&&!modal){if(mini)stepMini(dt);else move(dt);trackRooms();camera(dt);sim(dt);floorHit=null;lookHit=mini?null:aim();const on=mini?false:mop(dt);if(!mini){if(TOOLS[tool][0]==='pillow'&&hold)throwPillow();}
     showPrompt(mini||!lookHit||on?'':lookHit.label);tools3d(dt,on);
     for(const D of F[P.f].doors){let n=!(D.lock&&D.lock())&&!D.manual&&P.f===D.f&&(P.x-D.x)**2+(P.z-D.z)**2<2.4;if(!n)for(const a of A)if(a.f===D.f&&!a.lie&&(a.x-D.x)**2+(a.z-D.z)**2<1.5&&!(D.manual&&!F[0].back.brk)){n=1;break;}if(D.manual&&F[0].back.brk)n=1;D.t=clamp(D.t+(n?1:-1)*dt*3.6,0,1);const e=D.t*D.t*(3-2*D.t)*1.5;for(const h of D.leaf)h.rotation.y=h.base+h.sg*e;}
     ui.t-=dt;if(ui.t<=0||ui.dirty){ui.t=.35;ui.dirty=0;hud();checkGoal();}
