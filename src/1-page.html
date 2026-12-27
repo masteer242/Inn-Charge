@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Inn Charge</title>
-<meta name="claude:search" content="Inn Charge is a first-person 3D hotel management game. Players check in guests from broke backpackers to athletes and celebrities, set prices, clean rooms, make beds, run washing machines, refill vending machines, throw pillows at burglars raiding the storage unit, spot wanted crooks, hire staff and grow to 18 rooms and five stars. Bright low-poly hotel with navy, white and green panels; a tycoon and time management simulator.">
+<meta name="claude:search" content="Inn Charge is a first-person 3D hotel management game. Players check in guests from broke backpackers to athletes and celebrities, set prices, clean rooms, make beds, run washing machines, refill vending machines, throw pillows at burglars raiding the storage unit, decorate rooms, collect guests from the airport, lead paintball and football matches, race karts, train in the gym, hire staff and grow to 18 rooms and five stars, alone or online with friends. Bright low-poly hotel with navy, white and green panels; a tycoon and time management simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Run a hotel from three shabby rooms to five stars. Check in guests, make beds, do the laundry and fight off burglars with pillows.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f4d'/%3E%3Cpath d='M6 23a10 10 0 0 1 20 0z' fill='%23ffd24a'/%3E%3Crect x='4' y='24' width='24' height='3' rx='1.500' fill='%23fff'/%3E%3Ccircle cx='16' cy='11' r='2' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--navy:#0b1f4d;--deep:#071433;--line:#28407c;--ink:#f4f7fd;--soft:#b9c6e4;--green:#5fdc86;--red:#ff4d6a;--gold:#ffd24a}
 *{box-sizing:border-box;min-width:0}
@@ -39,8 +39,10 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
   <h1>Inn Charge</h1>
   <p>Three shabby rooms, one washing machine and a storage unit every burglar in town has heard about. Turn it into a five-star hotel.</p>
   <button class="go" id="play" disabled>Opening the hotel…</button>
+  <button id="joinb" hidden>Join a friend</button>
+  <form id="joinf" hidden><label for="tname">Your name</label><input type="text" id="tname" maxlength="16" autocomplete="off"><label for="tcode">Their hotel code</label><input type="text" id="tcode" maxlength="5" autocomplete="off" autocapitalize="characters"><button class="go">Join</button></form>
   <button id="fresh" hidden>Start again from scratch</button>
-  <p class="soft">Best with a mouse and keyboard. Sound on.</p>
+  <p class="soft" id="tnote">Best with a mouse and keyboard. Sound on.</p>
 </div></section>
 
 <style>
@@ -67,16 +69,22 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 #pause{position:absolute;left:50%;top:32%;transform:translateX(-50%);pointer-events:auto;background:#fff;color:var(--navy);font-size:18px}#pause:hover{background:#dfe8f5}
 #flash{position:fixed;inset:0;background:#071433;opacity:0;pointer-events:none}
 #stats>div,#jobs,#tools button,#feed div,#prompt,#carry{box-shadow:0 0 0 1px #ffffff26}
+#gbar{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#071433f0;border-radius:12px;padding:8px 18px;display:flex;gap:16px;align-items:center;font-size:19px;white-space:nowrap;box-shadow:0 0 0 1px #ffffff26}#gbar small{color:var(--soft);font-size:14px}#gbar i{position:relative;width:110px;height:14px;border-radius:7px;background:#28407c;overflow:hidden}#gbar i u{position:absolute;inset:0 auto 0 0;background:#fff}#gbar i.z::before{content:"";position:absolute;left:51%;width:10%;top:0;bottom:0;background:var(--green)}
+#nav{position:absolute;left:50%;top:66px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#071433e0;border-radius:12px;padding:5px 14px;font-weight:600}#nav b{color:var(--green);font-size:24px;line-height:1}
+#friends{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:#071433c8;border-radius:10px;padding:3px 12px;font-size:14px;white-space:nowrap}#friends b{color:var(--green)}
+#feed .pick{background:#1b3576f2;box-shadow:0 0 0 2px var(--gold)}#paint{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 35%,#ff3b52 0 12%,#0000 13%),radial-gradient(circle at 68% 60%,#ff3b52 0 17%,#0000 18%),radial-gradient(circle at 52% 22%,#2f7bff 0 8%,#0000 9%),radial-gradient(circle at 22% 78%,#ff3b52 0 9%,#0000 10%),radial-gradient(circle at 84% 24%,#ff3b52 0 7%,#0000 8%)}
+.ing #jobs,.ing #tools,.ing #carry,.ing #hint{display:none}.bdg{background:var(--gold);color:var(--navy);border-radius:9px;padding:0 7px;margin-left:4px}select{font:inherit;color:inherit;background:var(--deep);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:4px 10px;max-width:min(330px,56vw)}#joinf{display:grid;gap:8px}#joinf[hidden]{display:none}#tcode,#code{text-transform:uppercase;letter-spacing:.15em}
 #touch{position:absolute;inset:0;display:none}.touch #touch{display:block}.touch #hint{display:none}
 #stick{position:absolute;left:18px;bottom:130px;width:120px;height:120px;border-radius:50%;background:#07143388;border:2px solid #fff6;pointer-events:auto;touch-action:none}#stick b{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff}
 #tb{position:absolute;right:14px;bottom:130px;display:grid;grid-template-columns:72px 72px;gap:10px}#tb button{pointer-events:auto;height:64px;padding:4px;background:#071433d0;touch-action:none}
 @media(max-width:1000px){#hint{display:none}}
-@media(max-width:760px){#tools{left:8px;right:8px;transform:none;justify-content:center}#tools button{min-width:66px}#jobs{font-size:13px;width:200px;top:74px}#stats b{font-size:17px}#stats>div{padding:5px 10px;font-size:13px}#feed{top:80px;width:40vw}#feed div{font-size:13px}#big{top:44%}#carry{bottom:80px;gap:8px;padding:5px 10px;font-size:13px}#alarm{top:auto;bottom:270px;max-width:86vw}}
+@media(max-width:1250px){#gbar{top:74px}#nav{top:128px}}
+@media(max-width:760px){#gbar{top:120px;font-size:15px;gap:10px;padding:6px 12px}#nav{top:auto;bottom:350px}#friends{bottom:114px}#tools{left:8px;right:8px;transform:none;justify-content:center}#tools button{min-width:66px}#jobs{font-size:13px;width:200px;top:74px}#stats b{font-size:17px}#stats>div{padding:5px 10px;font-size:13px}#feed{top:80px;width:40vw}#feed div{font-size:13px}#big{top:44%}#carry{bottom:80px;gap:8px;padding:5px 10px;font-size:13px}#alarm{top:auto;bottom:270px;max-width:86vw}}
 </style>
 <div id="hud" hidden>
   <div id="stats" class="num"><div id="cash">Cash<b></b></div><div id="rep">Stars<b></b></div><div id="clock"><span></span><b></b></div><div id="where">You are in<b></b></div></div>
   <div id="jobs"></div><div id="feed" aria-live="polite"></div>
-  <div id="big"></div><div id="alarm" hidden></div>
+  <div id="big"></div><div id="alarm" hidden></div><div id="gbar" hidden></div><div id="nav" hidden><b>▲</b><span></span></div><div id="friends" hidden></div>
   <div id="dot"></div><div id="prompt" hidden></div>
   <div id="gauge" hidden><span></span><i><s></s><u></u><b></b></i><small></small></div>
   <div id="carry"></div><div id="tools"></div>
@@ -108,8 +116,8 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 @media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}.desk img{max-height:170px;object-fit:cover}}
 </style>
 <div id="modal" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
-<div id="flash"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<div id="flash"></div><div id="paint"></div>
+<script src="three.min.js"></script>
 <script>
 { /* the whole game */
 if(!window.THREE)document.getElementById("play").textContent="Could not load the 3D library. Check your connection and reload.";else{

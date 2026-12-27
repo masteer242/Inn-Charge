@@ -1,7 +1,10 @@
 # Inn Charge
 
-A first-person hotel game that runs in the browser. Start with three shabby rooms, end with a five-star hotel.
+A first-person hotel game that runs in the browser, alone or with up to seven friends.
 
-- `public/index.html` is the whole game. Cloudflare serves this file.
-- `src/` holds the same code in smaller parts. After changing one, run `./build.sh` to rebuild the page.
+- `src/` holds the game in parts. After changing one, run `./build.sh`, which writes `public/index.html` and `public/sw.js`.
+- `src/server.js` is the online server. Each open hotel is one Durable Object that passes messages between the host and friends. The host's browser runs the hotel.
+- `public/` is what Cloudflare serves. `sw.js` keeps a copy in the browser so the game opens without internet.
 - Every push to `main` deploys to Cloudflare.
+
+To try it on your own computer: `npx wrangler dev`.

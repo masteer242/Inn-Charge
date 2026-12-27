@@ -1,6 +1,9 @@
 {
-  // Cloudflare Workers config for Inn Charge: one static page, no server code.
+  // Cloudflare Workers config for Inn Charge: the game page, plus a small server for online play.
   "name": "inn-charge",
+  "main": "src/server.js",
   "compatibility_date": "2026-12-17",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/room/*"] },
+  "durable_objects": { "bindings": [{ "name": "HOTEL", "class_name": "Hotel" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hotel"] }]
 }
