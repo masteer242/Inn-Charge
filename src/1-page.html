@@ -59,6 +59,7 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 #big{position:absolute;left:0;right:0;top:20%;text-align:center;font:400 clamp(30px,6vw,58px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 4px 0 var(--navy),0 6px 24px #0008;opacity:0}
 #big.show{animation:pop 1.9s ease-out}@keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.1)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 #alarm{position:absolute;left:50%;top:78px;transform:translateX(-50%);background:#b3163a;border-radius:12px;padding:9px 18px;font-weight:700;text-align:center;width:max-content;max-width:min(420px,60vw);box-shadow:0 0 0 3px #fff;animation:al .7s infinite alternate}@keyframes al{to{background:#e8375d}}
+#dot.hit{width:18px;height:18px;margin:-9px;background:#ff3b52}#rank{position:absolute;left:14px;top:92px}#rank:empty{display:none}#rank ol{margin:0;padding:10px 14px 10px 34px;background:#071433e0;border-radius:12px;font-size:15px;line-height:1.5}#rank .me{color:var(--green);font-weight:700}
 #gauge{position:absolute;left:50%;bottom:150px;width:min(400px,86vw);transform:translateX(-50%);background:#071433f2;border-radius:12px;padding:14px 16px;display:grid;gap:9px;text-align:center;font-weight:600}
 #gauge i{position:relative;display:block;height:26px;border-radius:9px;background:#28407c;overflow:hidden}#gauge i s{position:absolute;top:0;bottom:0;background:var(--green)}#gauge i b{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff}#gauge i u{position:absolute;inset:0 auto 0 0;background:var(--green)}
 #gauge small{font-size:14px;color:var(--soft);font-weight:400}
@@ -79,12 +80,12 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 #tb{position:absolute;right:14px;bottom:130px;display:grid;grid-template-columns:72px 72px;gap:10px}#tb button{pointer-events:auto;height:64px;padding:4px;background:#071433d0;touch-action:none}
 @media(max-width:1000px){#hint{display:none}}
 @media(max-width:1250px){#gbar{top:74px}#nav{top:128px}}
-@media(max-width:760px){#gbar{top:120px;font-size:15px;gap:10px;padding:6px 12px}#nav{top:auto;bottom:350px}#friends{bottom:114px}#tools{left:8px;right:8px;transform:none;justify-content:center}#tools button{min-width:66px}#jobs{font-size:13px;width:200px;top:74px}#stats b{font-size:17px}#stats>div{padding:5px 10px;font-size:13px}#feed{top:80px;width:40vw}#feed div{font-size:13px}#big{top:44%}#carry{bottom:80px;gap:8px;padding:5px 10px;font-size:13px}#alarm{top:auto;bottom:270px;max-width:86vw}}
+@media(max-width:760px){#rank{top:176px}#rank ol{font-size:13px;padding:6px 10px 6px 26px}#gbar{top:120px;font-size:15px;gap:10px;padding:6px 12px}#nav{top:auto;bottom:350px}#friends{bottom:114px}#tools{left:8px;right:8px;transform:none;justify-content:center}#tools button{min-width:66px}#jobs{font-size:13px;width:200px;top:74px}#stats b{font-size:17px}#stats>div{padding:5px 10px;font-size:13px}#feed{top:80px;width:40vw}#feed div{font-size:13px}#big{top:44%}#carry{bottom:80px;gap:8px;padding:5px 10px;font-size:13px}#alarm{top:auto;bottom:270px;max-width:86vw}}
 </style>
 <div id="hud" hidden>
   <div id="stats" class="num"><div id="cash">Cash<b></b></div><div id="rep">Stars<b></b></div><div id="clock"><span></span><b></b></div><div id="where">You are in<b></b></div></div>
   <div id="jobs"></div><div id="feed" aria-live="polite"></div>
-  <div id="big"></div><div id="alarm" hidden></div><div id="gbar" hidden></div><div id="nav" hidden><b>▲</b><span></span></div><div id="friends" hidden></div>
+  <div id="big"></div><div id="alarm" hidden></div><div id="gbar" hidden></div><div id="rank"></div><div id="nav" hidden><b>▲</b><span></span></div><div id="friends" hidden></div>
   <div id="dot"></div><div id="prompt" hidden></div>
   <div id="gauge" hidden><span></span><i><s></s><u></u><b></b></i><small></small></div>
   <div id="carry"></div><div id="tools"></div>
@@ -111,7 +112,7 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 .want{background:#f3e6c4;color:#33240f;border-radius:8px;padding:10px 12px;font-size:15px}.wp{display:flex;gap:14px;align-items:center}.wp img,.desk .wp img{width:110px;flex:none;border-radius:6px}.want b{display:block;font:400 20px/1.1 "Bowlby One",sans-serif}
 .rooms{display:flex;gap:8px;flex-wrap:wrap}.rooms button{display:grid;line-height:1.2;text-align:left;border:3px solid transparent}.rooms button.on{border-color:var(--green)}.rooms small{font-weight:400;color:var(--soft)}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.prices button{display:grid;line-height:1.25;padding:10px 6px}.prices b{font-size:21px}.prices small{font-weight:400}
-.quote{font-size:19px;line-height:1.35}.stars{color:var(--gold);white-space:nowrap}
+.quote{font-size:19px;line-height:1.35}.stars{color:var(--gold);white-space:nowrap}.mix{display:grid;gap:6px}.mix p{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center}.mix i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.mix i b{display:block;height:100%;background:var(--green)}
 .lift{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.lift button{min-height:72px;font-size:18px}
 @media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}.desk img{max-height:170px;object-fit:cover}}
 </style>
