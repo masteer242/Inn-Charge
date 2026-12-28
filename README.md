@@ -8,3 +8,5 @@ A first-person hotel game that runs in the browser, alone or with up to seven fr
 - Every push to `main` deploys to Cloudflare.
 
 To try it on your own computer: `npx wrangler dev`.
+
+The city (streets, towers, casino building, people, traffic, big projects) is in `src/4c-city.js`. Shops, casino games, jobs, fishing, the arcade, shares and businesses are in `src/5b-fun.js`.

@@ -89,9 +89,9 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
   <div id="dot"></div><div id="prompt" hidden></div>
   <div id="gauge" hidden><span></span><i><s></s><u></u><b></b></i><small></small></div>
   <div id="carry"></div><div id="tools"></div>
-  <div id="hint"><div>Tablet <kbd>Tab</kbd></div><div>Drop or unload <kbd>G</kbd></div><div>Sprint <kbd>Shift</kbd></div><div>Music <kbd>M</kbd></div></div>
+  <div id="hint"><div>Tablet <kbd>Tab</kbd></div><div>Drop or unload <kbd>G</kbd></div><div>Sprint <kbd>Shift</kbd></div><div>See yourself <kbd>V</kbd></div><div>Music <kbd>M</kbd></div></div>
   <button id="pause" hidden>Click to carry on</button>
-  <div id="touch"><div id="stick"><b></b></div><div id="tb"><button data-k="drop">Drop</button><button data-k="use">Use</button><button data-k="fire">Work</button><button data-k="tool">Next tool</button><button data-k="tab">Tablet</button></div></div>
+  <div id="touch"><div id="stick"><b></b></div><div id="tb"><button data-k="drop">Drop</button><button data-k="use">Use</button><button data-k="fire">Work</button><button data-k="tool">Next tool</button><button data-k="tab">Tablet</button><button data-k="jump">Jump</button></div></div>
 </div>
 
 <style>
@@ -99,7 +99,7 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 #panel{width:min(960px,100%);max-height:100%;overflow:auto;background:var(--navy);border-radius:18px;box-shadow:0 24px 70px #000a;border:2px solid var(--line)}
 #panel header{display:flex;gap:12px;align-items:center;padding:16px 20px;position:sticky;top:0;background:var(--navy);z-index:2}
 #panel .in{padding:0 20px 20px;display:grid;gap:16px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 14px}.tabs button.on{background:#fff;color:var(--navy)}
+#panel header button,#panel header b{flex:none}.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 14px}.tabs button.on{background:#fff;color:var(--navy)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}.card{background:var(--deep);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
 .small{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
 .card img{width:100%;border-radius:8px;display:block}
@@ -113,8 +113,9 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 .rooms{display:flex;gap:8px;flex-wrap:wrap}.rooms button{display:grid;line-height:1.2;text-align:left;border:3px solid transparent}.rooms button.on{border-color:var(--green)}.rooms small{font-weight:400;color:var(--soft)}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.prices button{display:grid;line-height:1.25;padding:10px 6px}.prices b{font-size:21px}.prices small{font-weight:400}
 .quote{font-size:19px;line-height:1.35}.stars{color:var(--gold);white-space:nowrap}.mix{display:grid;gap:6px}.mix p{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center}.mix i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.mix i b{display:block;height:100%;background:var(--green)}
+.keeper{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.keeper img{width:96px;border-radius:12px;display:block}#acv{display:block;width:100%;max-width:min(100%,calc(var(--h) * 2));margin:0 auto;border-radius:12px;touch-action:none;outline:0;cursor:crosshair}.led button,.card .row{flex-wrap:wrap}
 .lift{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.lift button{min-height:72px;font-size:18px}
-@media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}.desk img{max-height:170px;object-fit:cover}}
+@media(max-width:560px){#panel header{gap:8px;padding:12px 14px}#panel header h2{font-size:20px}#panel header b{font-size:15px}.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.small .card{padding:10px}.desk{grid-template-columns:minmax(0,1fr)}.desk img{max-height:170px;object-fit:cover}}
 </style>
 <div id="modal" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
 <div id="flash"></div><div id="paint"></div>
