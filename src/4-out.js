@@ -1,8 +1,8 @@
 /* ================= Outside: back garden, cars, airport pickups, weapons, incidents ================= */
 /* ---------- You ---------- */
 const MEKEY='inncharge-me',ME={n:'',look:{skin:SKIN[1],hair:'brown',hs:0,top:'#14295e',leg:'#22345f',gl:0,tash:0,hat:0,k:'me',sc:1},fit:0,run:0,ses:[0,0],best:{bb:0,lap:0}};
-try{const m=JSON.parse(localStorage.getItem(MEKEY));if(m&&typeof m==='object')Object.assign(ME,m,{look:{...ME.look,...m.look},best:{...ME.best,...m.best}});}catch(e){}
-const saveMe=()=>{try{localStorage.setItem(MEKEY,JSON.stringify(ME));}catch(e){}};
+try{const m=JSON.parse(STO.getItem(MEKEY));if(m&&typeof m==='object')Object.assign(ME,m,{look:{...ME.look,...m.look},best:{...ME.best,...m.best}});}catch(e){}
+const saveMe=()=>{try{STO.setItem(MEKEY,JSON.stringify(ME));}catch(e){}};
 const myLook=()=>({...ME.look,k:'me',m:ME.fit/100});
 
 /* ---------- Things an all-inclusive hotel has ---------- */

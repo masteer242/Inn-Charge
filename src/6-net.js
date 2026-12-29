@@ -93,7 +93,7 @@ const QUICK=['Burglars! Help!','Somebody check them in, please.','We need clean 
 function joined(d){const s=d.S;if(!okSave(s))return;const set=S.set;S={...newSave(),...s,set};fixSave();ordered=S.ord||null;byId.clear();ride=null;if(game){game.clean&&game.clean();game=null;}$('hud').classList.remove('ing');setup(1);d.a.forEach(putAgent);refreshTools();net.wait=0;if(net.ok){net.ok();net.ok=null;}}
 
 /* ---------- Connecting ---------- */
-const canNet=()=>/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&!/claudeusercontent|anthropic/.test(location.hostname);
+const canNet=()=>!PORTAL&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&!/claudeusercontent|anthropic/.test(location.hostname);
 const mkCode=()=>Array.from({length:5},()=>pick([...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'])).join('');
 function connect(code,host){return new Promise((ok,no)=>{hangUp(1);if(!canNet()){no(Error('Online play works on your website, not on the copy inside Claude.'));return;}if(navigator.onLine===false){no(Error('You are offline. You can still play on your own.'));return;}net.err='';net.code=code;let done=0;const ws=net.ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/room/${encodeURIComponent(code)}${host?'?host='+net.tok:''}`);const tm=setTimeout(()=>{if(!done){done=1;ws.close();no(Error('No answer. Try again in a moment.'));}},12000);net.ok=()=>{if(!done){done=1;clearTimeout(tm);ok();}};
   ws.onmessage=e=>{if(net.ws!==ws||typeof e.data!=='string')return;const i=e.data.indexOf('|');let d;try{d=JSON.parse(e.data.slice(i+1));}catch(x){return;}onMsg(e.data.slice(0,i),tidy(d));};
