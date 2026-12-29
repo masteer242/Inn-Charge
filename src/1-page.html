@@ -58,6 +58,11 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
 #prompt{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);background:#071433e8;border-radius:10px;padding:7px 14px;text-align:center;width:max-content;max-width:min(440px,86vw);font-weight:600}
 #big{position:absolute;left:0;right:0;top:25%;text-align:center;font:400 clamp(26px,4.4vw,50px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 4px 0 var(--navy),0 6px 24px #0008;opacity:0}
 .bar{height:8px;border-radius:4px;background:#0006;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+#hype{position:absolute;right:14px;top:46%;width:190px;text-align:right;opacity:0;transition:opacity .25s;pointer-events:none}#hype[data-on="1"]{opacity:1}#hype b{display:block;font:400 26px/1.05 "Bowlby One",sans-serif;color:#fff;text-shadow:0 3px 0 #0007}#hype[data-l="2"] b{color:#5fdc86}#hype[data-l="3"] b{color:#ffd24a}#hype[data-l="4"] b{color:#ff8a2e}#hype[data-l="5"] b{color:#ff4d8a}#hype i{display:block;height:7px;border-radius:4px;background:#0007;margin:6px 0;overflow:hidden}#hype u{display:block;height:100%;background:#ffd24a;margin-left:auto}#hype span{font-weight:600;color:#fff;text-shadow:0 1px 3px #000a}
+#frenzy{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 90px 24px #ff4d8a}#frenzy.on{opacity:.75;animation:frz 1.6s linear infinite}@keyframes frz{to{filter:hue-rotate(360deg)}}
+#boss{position:absolute;left:50%;top:112px;transform:translateX(-50%);width:min(440px,72vw);text-align:center;pointer-events:none}#boss b{font:400 20px/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 2px 0 #0009}#boss i{display:block;height:14px;border-radius:7px;background:#0009;margin-top:6px;overflow:hidden}#boss u{display:block;height:100%;background:#ff4d6a;transition:width .15s}
+@media(max-width:760px){#boss{top:296px}#boss b{font-size:17px}#boss i{height:10px}#hype{top:78px;width:150px}#hype b{font-size:20px}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #big.show{animation:pop 1.9s ease-out}@keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.1)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 #alarm{position:absolute;left:50%;top:78px;transform:translateX(-50%);background:#b3163a;border-radius:12px;padding:9px 18px;font-weight:700;text-align:center;width:max-content;max-width:min(420px,60vw);box-shadow:0 0 0 3px #fff;animation:al .7s infinite alternate}@keyframes al{to{background:#e8375d}}
 #dot.hit{width:18px;height:18px;margin:-9px;background:#ff3b52}#rank{position:absolute;left:14px;top:92px}#rank:empty{display:none}#rank ol{margin:0;padding:10px 14px 10px 34px;background:#071433e0;border-radius:12px;font-size:15px;line-height:1.5}#rank .me{color:var(--green);font-weight:700}
@@ -92,7 +97,7 @@ kbd{font:700 14px Outfit,sans-serif;background:#fff;color:var(--navy);border-rad
   <div id="carry"></div><div id="tools"></div>
   <div id="hint"><div>Tablet <kbd>Tab</kbd></div><div>Drop or unload <kbd>G</kbd></div><div>Sprint <kbd>Shift</kbd></div><div>See yourself <kbd>V</kbd></div><div>Music <kbd>M</kbd></div></div>
   <button id="pause" hidden>Click to carry on</button>
-  <div id="touch"><div id="stick"><b></b></div><div id="tb"><button data-k="drop">Drop</button><button data-k="use">Use</button><button data-k="fire">Work</button><button data-k="tool">Next tool</button><button data-k="tab">Tablet</button><button data-k="jump">Jump</button></div></div>
+  <div id="touch"><div id="stick"><b></b></div><div id="tb"><button data-k="drop">Drop</button><button data-k="use">Use</button><button data-k="fire">Work</button><button data-k="tool">Next tool</button><button data-k="tab">Tablet</button><button data-k="hook" hidden>Hook</button><button data-k="jump">Jump</button></div></div>
 </div>
 
 <style>

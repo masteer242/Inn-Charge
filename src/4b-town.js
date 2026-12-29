@@ -21,7 +21,7 @@ const lampPost=(x,z,s=-1)=>{const {g,lit}=chunkOf(x,z);g.cyl(x,0,z,.13,.35,'#2b3
 const bench=(x,z,ry=0)=>{BENCH.push([x,z,ry]);const {g}=chunkOf(x,z);g.box(x,.42,z,1.7,.07,.45,WOOD,ry);g.add(BASE.box,x-Math.sin(ry)*.22,.75,z-Math.cos(ry)*.22,1.7,.4,.07,WOOD,0,ry,0);for(const e of[-.7,.7])g.box(x+Math.cos(ry)*e,0,z-Math.sin(ry)*e,.08,.43,.42,'#39424f',ry);};
 /* ---------- Stunt park: the ground itself has ramps ---------- */
 const STUNT={x0:-142,x1:-64,z0:-68,z1:-12},RAMPS=[[-84,-24,4.4,8,2.1,Math.PI/2],[-112,-24,4.4,8,2.1,-Math.PI/2],[-98,-46,5,10,3.4,0],[-98,-66,5,9,2.6,Math.PI],[-74,-52,4,7,1.7,0],[-134,-30,4,7,1.7,Math.PI]]; // x, z, half width, length, height, direction the ramp climbs
-function gh(x,z){const yh=yardH(x,z);if(yh)return yh;if(x<STUNT.x0||x>STUNT.x1||z<STUNT.z0-3||z>STUNT.z1)return 0;for(const [rx,rz,w,l,h,y] of RAMPS){const dx=x-rx,dz=z-rz,f=-dx*Math.sin(y)-dz*Math.cos(y),s=dx*Math.cos(y)-dz*Math.sin(y);if(Math.abs(s)<w&&f>=0&&f<=l)return h*(f/l)**1.35;}return 0;}
+function gh(x,z){if(z<-400)return moonH(x,z);const yh=yardH(x,z);if(yh)return yh;if(x<STUNT.x0||x>STUNT.x1||z<STUNT.z0-3||z>STUNT.z1)return 0;for(const [rx,rz,w,l,h,y] of RAMPS){const dx=x-rx,dz=z-rz,f=-dx*Math.sin(y)-dz*Math.cos(y),s=dx*Math.cos(y)-dz*Math.sin(y);if(Math.abs(s)<w&&f>=0&&f<=l)return h*(f/l)**1.35;}return 0;}
 const PINS=[],SB={x:-122,z:-52,y:1.6,vx:0,vz:0,vy:0,r:1.6,sc:0};let pinClk=0;
 /* ---------- Twenty golden ducks ---------- */
 const DUCKS=[[-13.4,.0,-15.6],[16,.0,-18.5],[-2.6,.0,-38],[45,0,-43],[-43,0,-25],[-27.6,0,-46.4],[-33.5,0,-57],[13,0,17],[-47,0,2.5],[-98,5.2,-58],[-84.6,4.4,-24],[-140,0,-14],[93,0,-19],[150,0,-46],[262,0,-1.5],[290,0,3],[150,0,96],[264,0,44],[-187,0,-56],[-233,0,-12]];let duckO=null;

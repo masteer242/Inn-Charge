@@ -59,7 +59,7 @@ const AIR={x:262,z:3.1},ARENA={x:-210,z:-34,w:25,d:22},TRK={w:7,pts:[],n:480};le
 const PLACES={hotel:{n:'Hotel',x:3,z:6.2},air:{n:'Airport',x:262,z:6},paint:{n:'Paintball arena',x:-210,z:-7.5},race:{n:'Race track',x:120,z:16},stunt:{n:'Stunt park',x:-98,z:-8}};
 function initFar(){const s0=F[0].sol,i0=F[0].items;F[0].sol=FAR.sol;F[0].items=FAR.items;const g=new Geo(),r=rngOf(12);
   floorQ(scene,-300,340,4.6,13.4,'tarmac',-.014);const ln=new Geo();for(let x=-298;x<338;x+=5)ln.box(x,-.012,8.9,2.4,.012,.12,'#f1f4f8');for(const z of[4.75,11.4])for(let x=-298;x<338;x+=z>5?3:12)ln.box(x,-.012,z,z>5?1.2:11.9,.012,.1,'#f1f4f8');for(let i=0;i<7;i++)ln.box(-13.4+i*0,-.011,5.1+i*1.25,3,.012,.6,'#f4f6fa');scene.add(ln.mesh(matV,0));
-  initTown();initCity();shopItems();initRoofs();initLife();initBalls();initExtra();
+  initTown();initCity();shopItems();initRoofs();initLife();initBalls();initExtra();initMad();
   /* airport */
   const X=AIR.x;floorQ(scene,X-34,X+34,-4,4.4,'slab',.002);g.box(X,0,-14,60,7,16,'#e9eef5');g.box(X,7,-14,62,.7,18,'#14295e');for(let i=0;i<14;i++)g.box(X-27+i*4.15,.6,-5.9,3.5,5,.12,'#8fc4e6');g.box(X,0,-5.8,6,3.4,.3,'#5fdc86');solid(0,X-30,X+30,-22,-6);g.box(X+24,0,-26,5,19,5,'#dfe6ee');g.cyl(X+24,19,-26,4.4,3,'#22345f',1.15,10);g.box(X,3.2,-3.4,30,.2,5,'#14295e');for(let i=0;i<6;i++)g.cyl(X-13+i*5.2,0,-1.4,.1,3.2,WHT);
   const at=label('Airport arrivals',14,1.7,'#14295e','#fff',1.1);at.position.set(X,5.9,-5.65);scene.add(at);g.box(X,.004,6.1,26,.012,.18,'#ffd24a');
