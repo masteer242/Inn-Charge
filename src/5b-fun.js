@@ -215,3 +215,5 @@ FUN.inv=()=>{let wave=0,sc=0,lives=3,over=0,px=300,cd=0,E=[],sh=[],eg=[],pw=[],d
 FUN.bad=k=>{if(!PORTAL||!BOOST[k]||bCd(k)||bWhy(k))return;adRun(()=>bGive(k));};
 FUN.bcash=k=>{if(!PORTAL||!BOOST[k]||bCd(k)||bWhy(k))return;const c=bCost(k);if(!afford(c))return;spend(c);bGive(k);};
 FUN.dbl=()=>{if(!PORTAL||!repT||S.dbl===S.day)return;const t=repT;adRun(()=>{const v=dayInc(t);S.dbl=S.day;S.cash+=v;save();report({...t,other:t.other+v});big('Doubled!');sfx.cash();burst({x:P.x,y:1.6,z:P.z,f:P.f},50,CONF,3,.04,1.5,4);});};
+
+FUN.gfx=i=>{ME.gfx=+i||0;delete ME.gfxA;saveMe();ratio=1;slow=0;setGfx(gfxWant());sfx.pop();openTab();};
