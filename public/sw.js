@@ -1,5 +1,5 @@
 // Keeps a copy of the game in the browser so it opens without internet.
-const V = "inn-983897349", FILES = ["/", "/three.min.js", "/fonts/fonts.css", "/fonts/bowlby.woff2", "/fonts/outfit-400.woff2", "/fonts/outfit-600.woff2", "/fonts/outfit-700.woff2", "/manifest.webmanifest", "/icon.svg"];
+const V = "inn-2125167151", FILES = ["/", "/three.min.js", "/fonts/fonts.css", "/fonts/bowlby.woff2", "/fonts/outfit-400.woff2", "/fonts/outfit-600.woff2", "/fonts/outfit-700.woff2", "/manifest.webmanifest", "/icon.svg"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

@@ -84,7 +84,7 @@ const mkCanvas=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c
 const texOf=(c,rep)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;return t;};
 const tint0=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
 const INK='#141a26',WHT='#f3f5f8',GOLD='#d9b04c',WOOD='#b98852',LEAF='#2f8f46';
-function kill(o){o.parent&&o.parent.remove(o);o.traverse(m=>{if(m.geometry&&!m.userData.keep)m.geometry.dispose();const t=m.material;if(t&&!shared.has(t)){t.map&&!t.map.keep&&t.map.dispose();t.dispose();}});}
+function kill(o){o.parent&&o.parent.remove(o);o.traverse(m=>{if(m.free)m.free();if(m.geometry&&!m.userData.keep)m.geometry.dispose();const t=m.material;if(t&&!shared.has(t)){t.map&&!t.map.keep&&t.map.dispose();t.dispose();}});}
 const PATM={};
 function patterns(){const r=rngOf(9),mk=(k,size,f,tone=1)=>{const t=texOf(mkCanvas(512,512,x=>{x.scale(2,2);f(x);}),1);t.keep=1;PATM[k]=new T.MeshLambertMaterial({map:t});PATM[k].size=size;shared.add(PATM[k]);patPair(k,t);};
   const spk=(x,n,cols,a,s)=>{x.globalAlpha=a;for(let i=0;i<n;i++){x.fillStyle=cols[r()*cols.length|0];x.fillRect(r()*256,r()*256,1+r()*s,1+r()*s);}x.globalAlpha=1;};
